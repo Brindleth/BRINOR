@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#000000" />
-<title>BRINOR — Drop 001</title>
+<title>BRINOR — Drop 001 Coming Soon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;700;800&display=swap" rel="stylesheet" />
@@ -12,8 +12,8 @@
   :root {
     --bg: #000000;
     --fg: #ffffff;
-    --fg-dim: rgba(255, 255, 255, 0.55);
-    --fg-faint: rgba(255, 255, 255, 0.32);
+    --fg-dim: rgba(255, 255, 255, 0.6);
+    --fg-faint: rgba(255, 255, 255, 0.35);
     --line: rgba(255, 255, 255, 0.18);
     --line-soft: rgba(255, 255, 255, 0.08);
   }
@@ -30,7 +30,6 @@
     background: var(--bg);
     color: var(--fg);
     font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-feature-settings: "ss01", "cv11";
     overflow-x: hidden;
     min-height: 100vh;
     min-height: 100dvh;
@@ -40,12 +39,14 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     min-height: 100vh;
     min-height: 100dvh;
-    padding: max(1.25rem, env(safe-area-inset-top)) 1.5rem max(1.25rem, env(safe-area-inset-bottom));
+    padding: max(2rem, env(safe-area-inset-top)) 1.5rem max(4rem, env(safe-area-inset-bottom));
   }
 
-  /* Vignette — soft falloff to the edges */
+  /* Vignette */
   body::before {
     content: "";
     position: fixed;
@@ -53,13 +54,13 @@
     pointer-events: none;
     background: radial-gradient(ellipse at center,
       transparent 0%,
-      transparent 45%,
-      rgba(0, 0, 0, 0.45) 85%,
+      transparent 50%,
+      rgba(0, 0, 0, 0.45) 88%,
       rgba(0, 0, 0, 0.85) 100%);
     z-index: 1;
   }
 
-  /* Grain — animated SVG noise overlay */
+  /* Grain */
   body::after {
     content: "";
     position: fixed;
@@ -85,124 +86,86 @@
     90%      { transform: translate(-2%, 2%); }
   }
 
-  /* Layout */
-  header, main, footer {
+  main {
     position: relative;
     z-index: 3;
     width: 100%;
-    max-width: 480px;
-    margin: 0 auto;
-  }
-
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 0.5rem;
-    opacity: 0;
-    animation: fadeIn 1s ease-out 0.2s forwards;
-  }
-
-  .top-mark {
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--fg-dim);
-  }
-
-  .top-status {
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--fg-dim);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--fg);
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 0.4; }
-    50%      { opacity: 1; }
-  }
-
-  main {
-    flex: 1;
+    max-width: 460px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 4rem 0;
-    gap: 3rem;
+    gap: 2.75rem;
   }
 
-  .brand {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.25rem;
-  }
-
-  .brand-mark {
+  /* Logo */
+  .logo {
     font-size: clamp(3.5rem, 18vw, 5.5rem);
     font-weight: 800;
     letter-spacing: 0.08em;
     line-height: 0.95;
     color: var(--fg);
+    text-shadow: 0 0 24px rgba(255, 255, 255, 0.08);
     opacity: 0;
-    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
   }
 
-  .brand-tagline {
-    font-size: 0.875rem;
+  .tagline {
+    font-size: 0.9375rem;
     font-weight: 300;
     letter-spacing: 0.02em;
     color: var(--fg-dim);
+    margin-top: -2rem;
     opacity: 0;
-    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
   }
 
-  .drop-meta {
+  /* Headline + subtext */
+  .headline-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    opacity: 0;
+    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+  }
+
+  .headline {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    color: var(--fg);
+    text-transform: uppercase;
     display: flex;
     align-items: center;
-    gap: 1rem;
-    opacity: 0;
-    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
+    gap: 0.875rem;
   }
 
-  .drop-line {
-    width: 24px;
+  .headline::before,
+  .headline::after {
+    content: "";
+    width: 18px;
     height: 1px;
     background: var(--line);
   }
 
-  .drop-text {
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--fg);
+  .subtext {
+    font-size: 0.875rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--fg-dim);
+    max-width: 320px;
   }
 
   /* Form */
   .signup {
     width: 100%;
-    max-width: 360px;
+    max-width: 340px;
     display: flex;
     flex-direction: column;
     gap: 0.875rem;
     opacity: 0;
-    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.4s forwards;
+    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
   }
 
   .field {
@@ -226,6 +189,7 @@
     font-weight: 300;
     letter-spacing: 0.02em;
     padding: 0.875rem 0;
+    text-align: center;
   }
 
   .field input::placeholder {
@@ -246,9 +210,10 @@
     letter-spacing: 0.28em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: all 0.4s ease;
+    transition: color 0.4s ease, border-color 0.4s ease, transform 0.2s ease;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
   }
 
   .submit::before {
@@ -257,7 +222,7 @@
     inset: 0;
     background: var(--fg);
     transform: translateY(101%);
-    transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
     z-index: -1;
   }
 
@@ -274,67 +239,94 @@
     transform: scale(0.99);
   }
 
-  .form-message {
+  .submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .form-error {
     font-size: 0.6875rem;
     font-weight: 400;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--fg-dim);
     text-align: center;
-    min-height: 1rem;
-    transition: color 0.3s ease;
+    min-height: 0.875rem;
+    transition: opacity 0.3s ease;
+    opacity: 0;
   }
 
-  .form-message.success {
+  .form-error.visible {
+    opacity: 1;
+  }
+
+  /* Success state */
+  .success {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .success.visible {
+    display: flex;
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .success-mark {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .success-mark svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--fg);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .success-text {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
     color: var(--fg);
+    text-shadow: 0 0 16px rgba(255, 255, 255, 0.1);
+  }
+
+  .signup.hidden {
+    display: none;
   }
 
   /* Footer */
   footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-    padding-bottom: 0.5rem;
+    position: fixed;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 3;
     opacity: 0;
-    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards;
+    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.4s forwards;
   }
 
-  .footer-line {
-    width: 32px;
-    height: 1px;
-    background: var(--line-soft);
-  }
-
-  .built-from {
-    font-size: 0.75rem;
-    font-weight: 300;
-    letter-spacing: 0.04em;
-    color: var(--fg-dim);
-    font-style: italic;
-  }
-
-  .footer-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-top: 0.5rem;
-  }
-
-  .footer-meta span {
-    font-size: 0.625rem;
+  footer span {
+    font-size: 0.6875rem;
     font-weight: 500;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+    letter-spacing: 0.28em;
     color: var(--fg-faint);
   }
 
   /* Animations */
-  @keyframes fadeIn {
-    to { opacity: 1; }
-  }
-
   @keyframes fadeUp {
     from {
       opacity: 0;
@@ -346,16 +338,9 @@
     }
   }
 
-  /* Larger screens — keep it centered and intimate */
   @media (min-width: 768px) {
-    main {
-      gap: 3.5rem;
-      padding: 6rem 0;
-    }
-
-    .brand-tagline {
-      font-size: 0.9375rem;
-    }
+    main { gap: 3rem; }
+    .tagline { margin-top: -2.25rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -369,27 +354,19 @@
 </head>
 <body>
 
-  <header>
-    <span class="top-mark">BR / 26</span>
-    <span class="top-status">
-      <span class="status-dot"></span>
-      In Production
-    </span>
-  </header>
-
   <main>
-    <div class="brand">
-      <h1 class="brand-mark">BRINOR</h1>
-      <p class="brand-tagline">modern essentials.</p>
+    <h1 class="logo">BRINOR</h1>
+    <p class="tagline">modern essentials.</p>
+
+    <div class="headline-block">
+      <p class="headline">Drop 001 Coming Soon</p>
+      <p class="subtext">
+        Be the first to access the first BRINOR release.<br />
+        Limited pieces. No restocks.
+      </p>
     </div>
 
-    <div class="drop-meta">
-      <span class="drop-line"></span>
-      <span class="drop-text">Drop 001 — Coming Soon</span>
-      <span class="drop-line"></span>
-    </div>
-
-    <form class="signup" id="signup" novalidate>
+    <form class="signup" id="signup" action="https://formspree.io/f/xkoyrlop" method="POST" novalidate>
       <div class="field">
         <input
           type="email"
@@ -400,40 +377,74 @@
           required
         />
       </div>
-      <button type="submit" class="submit">Join the list</button>
-      <p class="form-message" id="message">Be first. No noise.</p>
+      <button type="submit" class="submit" id="submit">Get Early Access</button>
+      <p class="form-error" id="error"></p>
     </form>
+
+    <div class="success" id="success" aria-live="polite">
+      <div class="success-mark">
+        <svg viewBox="0 0 24 24"><polyline points="5 12 10 17 19 8"></polyline></svg>
+      </div>
+      <p class="success-text">You're in. Drop 001 is coming.</p>
+    </div>
   </main>
 
   <footer>
-    <span class="footer-line"></span>
-    <p class="built-from">Built from nothing.</p>
-    <div class="footer-meta">
-      <span>© BRINOR</span>
-      <span>MMXXVI</span>
-    </div>
+    <span>© BRINOR</span>
   </footer>
 
   <script>
     const form = document.getElementById('signup');
     const email = document.getElementById('email');
-    const message = document.getElementById('message');
+    const submit = document.getElementById('submit');
+    const error = document.getElementById('error');
+    const success = document.getElementById('success');
 
-    form.addEventListener('submit', (e) => {
+    function showError(msg) {
+      error.textContent = msg;
+      error.classList.add('visible');
+    }
+
+    function clearError() {
+      error.classList.remove('visible');
+    }
+
+    email.addEventListener('input', clearError);
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const value = email.value.trim();
       const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
       if (!valid) {
-        message.textContent = 'Enter a valid email.';
-        message.classList.remove('success');
+        showError('Enter a valid email.');
         return;
       }
 
-      message.textContent = "You're on the list.";
-      message.classList.add('success');
-      email.value = '';
-      email.blur();
+      clearError();
+      submit.disabled = true;
+      submit.textContent = 'Sending...';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+
+        if (res.ok) {
+          form.classList.add('hidden');
+          success.classList.add('visible');
+        } else {
+          submit.disabled = false;
+          submit.textContent = 'Get Early Access';
+          showError('Something went wrong. Try again.');
+        }
+      } catch (err) {
+        submit.disabled = false;
+        submit.textContent = 'Get Early Access';
+        showError('Network error. Try again.');
+      }
     });
   </script>
 
